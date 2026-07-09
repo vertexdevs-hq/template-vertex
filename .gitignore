@@ -1,0 +1,21 @@
+# deps e build
+node_modules/
+dist/
+build/
+.output/
+.vercel/
+
+# ambiente — segredos NUNCA no repo
+.env
+.env.*
+!.env.example
+
+# runtime e caches
+*.log
+.DS_Store
+.cache/
+coverage/
+*.tsbuildinfo
+
+# supabase local
+supabase/.temp/

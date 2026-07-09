@@ -1,0 +1,17 @@
+# Hooks padrão Vertex — instale com: bunx lefthook install
+# Atenção: lefthook install sobrescreve hooks globais do git;
+# por isso o gitleaks está declarado AQUI, explicitamente.
+
+pre-commit:
+  parallel: true
+  commands:
+    gitleaks:
+      run: gitleaks protect --staged --redact -v
+    typecheck:
+      glob: "*.{ts,tsx}"
+      run: bunx tsc --noEmit
+
+pre-push:
+  commands:
+    test:
+      run: bun run test --if-present
